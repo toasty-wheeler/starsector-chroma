@@ -1,0 +1,11 @@
+{
+    "masterVersionFile":"https://raw.githubusercontent.com/toasty-wheeler/starsector-chroma/main/StarChroma.version",
+    "modName":"Star Chroma",
+    "modVersion":
+    {
+        "major":0,
+        "minor":3,
+        "patch":1
+    },
+    "directDownloadURL":"https://github.com/toasty-wheeler/starsector-chroma/releases/latest/download/StarChroma.zip"
+}

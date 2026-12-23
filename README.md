@@ -16,9 +16,15 @@ Requirements: Starsector 0.98a, Windows, Razer Synapse (or the Razer Chroma app)
 
 Rendered by `sh build.sh test` (keyboard, mouse, keypad, mousepad, headset, Chroma Link):
 
-| Combat | Ship systems, gauges, alarms | Campaign |
-|---|---|---|
-| ![combat](docs/effects.png) | ![systems](docs/systems.png) | ![campaign](docs/campaign.png) |
+Rendered by the mod's own lighting code (`sh build.sh gif`):
+
+![campaign effects](docs/campaign.gif)
+
+![combat effects](docs/combat.gif)
+
+![ship system effects](docs/systems.gif)
+
+Every state side by side: [campaign](docs/campaign.png), [combat](docs/effects.png), [ship systems](docs/systems.png).
 
 ## What it does
 
@@ -35,7 +41,7 @@ Rendered by `sh build.sh test` (keyboard, mouse, keypad, mousepad, headset, Chro
   - **Active Sensor Burst**: light gathers in the middle (on the keyboard: the middle of the letter keys, G/H) while it charges, then a white ring expands outward, over the lit hotkeys and everything else.
   - **Interdiction Pulse**: the keyboard dims and a ring closes in on the middle of the letter keys, ticking faster as it charges, then a bright pulse and an echo blast outward. Drawn over the hotkeys too.
   - **Transverse Jump**: purple and dark purple tendrils close in on the middle of the letter keys while it charges, and snap back once the jump goes through. They cover the hotkeys too.
-  - **Deep space** (the abyssal edge of hyperspace and the abyssal star systems out there): the keyboard goes black and the lit buttons flicker on and off at random, like failing lights. Abilities still draw on the dark keyboard. It fades back when you leave.
+  - **Deep space** (the abyssal edge of hyperspace and the abyssal star systems out there): the keyboard goes black and the lit buttons hold steady, with one now and then stuttering or briefly going out like a failing light. Abilities still draw on the dark keyboard. It fades back when you leave.
 - Set `starchroma_baseMode` to `spectrum`, `wave` or `static` for a fixed background instead.
 - Keys **1–0** match the ability bar: light blue = ready, yellow slowly cycling to white-yellow = a toggle that is switched on (Transponder, Neutrino Detector, Go Dark, Sustained Burn...), red (slow pulse) = charging, cooling down or not usable right now. Each key flashes white when its ability is ready again. Empty slots show the background.
 - **Tab** (map), **E** (intel), **C**, **D**, **F**, **R**, **I**, **F2** (codex), **F4** (quicksave) and **F5** (quickload) glow light blue.

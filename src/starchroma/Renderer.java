@@ -236,22 +236,32 @@ public class Renderer {
     private float abyssLevel;
 
     /**
-     * deep space: the background is blacked out (in statusPixel) and every lit button flickers like
-     * a failing light, each on its own random rhythm, with the odd longer dropout
+     * deep space: the background is blacked out (in statusPixel) and the lit buttons mostly hold
+     * steady; now and then one stutters for a moment like a failing light, or briefly goes out
      */
     private void deepSpaceFlicker(int[] kb, float t) {
         for (int i = 0; i < kb.length; i++) {
             if (kb[i] == keysUnder[i]) continue; // not a button
-            float rate = 7f + 9f * rand(i, 91);
-            int n = (int) Math.floor(t * rate + rand(i, 92) * 13f);
-            float r = rand(i * 7 + 3, n);
-            float b = r > 0.4f ? 1f : (r > 0.18f ? 0.35f : 0.03f);
-            // now and then a key goes out for a moment
-            int w = (int) Math.floor(t * 0.9f + rand(i, 93) * 11f);
-            if (0.22f > rand(i * 13 + 5, w)) b *= 0.08f;
-            kb[i] = scale(kb[i], 1f - abyssLevel * (1f - b));
+            // each key gets a window every 3..6 s (its own length and offset); only some windows do anything
+            float win = 3f + 3f * rand(i, 91);
+            float ph = t / win + rand(i, 92) * 7f;
+            int n = (int) Math.floor(ph);
+            float u = frac(ph) * win;           // seconds into this window
+            float pick = rand(i * 7 + 3, n);
+            float b = 1f;
+            if (FLICKER_STUTTER > pick && 0.3f > u) {
+                // a short stutter: a few fast on / dim / off steps
+                float r = rand(i * 11 + 1, n * 31 + (int) (u * 22f));
+                b = r > 0.45f ? 1f : (r > 0.2f ? 0.3f : 0.03f);
+            } else if (FLICKER_STUTTER + FLICKER_DROPOUT > pick && 0.45f > u) {
+                b = 0.04f;                       // goes out for a moment
+            }
+            if (1f > b) kb[i] = scale(kb[i], 1f - abyssLevel * (1f - b));
         }
     }
+
+    /** share of each key's 3..6 s windows that stutter, and that briefly go out */
+    static final float FLICKER_STUTTER = 0.16f, FLICKER_DROPOUT = 0.05f;
 
     /**
      * holding S (moving slowly): small red ripples spreading from the S key; when it is let go

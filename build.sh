@@ -1,9 +1,10 @@
 #!/bin/sh
 # Builds Star Chroma with the game's own JRE and Janino (no JDK needed).
-# Usage: ./build.sh [install | test | live]
+# Usage: ./build.sh [install | test | live | gif]
 #   install  also copies the mod into the game's mods folder
 #   test     renders effect previews to build/preview/*.png
 #   live     also plays the effects on your real Razer devices for ~25 s
+#   gif      renders docs/campaign.gif, combat.gif and systems.gif (the only step that needs a JDK 17+)
 set -e
 MODE="$1"
 GAME="${STARSECTOR_DIR:-D:/Games/Starsector 0.98a}"
@@ -36,12 +37,19 @@ if [ "$MODE" = "test" ] || [ "$MODE" = "live" ]; then
         -sourcepath "$ROOT/tools" starchroma.EffectTest "$ROOT/build/preview" "$MODE"
 fi
 
+if [ "$MODE" = "gif" ]; then
+    mkdir -p "$ROOT/build/gif"
+    javac -nowarn -encoding UTF-8 -d "$ROOT/build/gif" -cp "$LIBS" "$ROOT"/src/starchroma/Renderer.java "$ROOT"/src/starchroma/LightState.java \
+        "$ROOT"/src/starchroma/Devices.java "$ROOT"/src/starchroma/Config.java "$ROOT"/tools/starchroma/EffectGif.java
+    java -Djava.awt.headless=true -cp "$ROOT/build/gif;$LIBS" starchroma.EffectGif "$ROOT/docs"
+fi
+
 if [ "$MODE" = "install" ]; then
     DEST="$GAME/mods/StarChroma"
     # overwrite in place (never delete the folder first: a running game locks the jar)
     mkdir -p "$DEST/jars"
     rm -rf "$DEST/src" "$DEST/data"
-    cp -r "$ROOT/mod_info.json" "$ROOT/README.md" "$ROOT/icon.png" "$ROOT/data" "$ROOT/src" "$DEST/"
+    cp -r "$ROOT/mod_info.json" "$ROOT/StarChroma.version" "$ROOT/README.md" "$ROOT/icon.png" "$ROOT/data" "$ROOT/src" "$DEST/"
     if cp -f "$ROOT/jars/StarChroma.jar" "$DEST/jars/" 2>/dev/null; then
         echo "installed to $DEST"
     else

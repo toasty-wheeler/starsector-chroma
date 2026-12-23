@@ -362,20 +362,22 @@ public class EffectTest {
         expect("S released: ripples still spreading (" + redSoon + " red keys)", redSoon > 0);
         expect("S released: ripples gone later (" + redLate + ")", redLate == 0);
 
-        // deep space: background black, the buttons flicker
+        // deep space: background black, the buttons mostly steady with the odd stutter
         Renderer ra = new Renderer();
         campaignScene(ra, 30);
-        int bgKey = 4 * 22 + 9, tabKey = Devices.keyIndex(Devices.KEY_TAB);
-        int maxBg = 0, tabOn = 0, tabDim = 0;
-        for (long ms = 3000; 6000 >= ms; ms += 40) {
+        int bgKey = 4 * 22 + 9;
+        int maxBg = 0, seen = 0, dim = 0;
+        for (long ms = 3000; 23000 >= ms; ms += 40) {
             int[] kb = ra.render(ts + ms)[0];
             maxBg = Math.max(maxBg, Math.max((kb[bgKey] >> 16) & 255, Math.max((kb[bgKey] >> 8) & 255, kb[bgKey] & 255)));
-            int b = kb[tabKey] & 255;
-            if (b > 200) tabOn++;
-            else if (60 > b) tabDim++;
+            for (int k = 0; k < Devices.KEY_SCREENS.length; k++) {
+                seen++;
+                if (150 > (kb[Devices.keyIndex(Devices.KEY_SCREENS[k])] & 255)) dim++;
+            }
         }
         expect("deep space: background black (max " + maxBg + ")", 10 > maxBg);
-        expect("deep space: Tab flickers (" + tabOn + " on, " + tabDim + " dim)", tabOn > 10 && tabDim > 5);
+        float dimShare = dim / (float) seen;
+        expect("deep space: buttons flicker now and then (" + dim + " of " + seen + " key-frames dim)", dim > 0 && 0.08f > dimShare);
         LightState.abyss = 0f;
         int[] back = run(ra, ts + 6000, 2500)[0];
         expect("left deep space: background back", ((back[bgKey] & 255) + ((back[bgKey] >> 8) & 255)) > 40);

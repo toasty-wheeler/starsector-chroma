@@ -1,0 +1,80 @@
+[0.98a] Star Chroma 0.3.1 - Razer Chroma lighting that follows your fleet
+[center][img width=160]https://raw.githubusercontent.com/toasty-wheeler/starsector-chroma/main/icon.png[/img]
+
+[url=https://trilink.wispborne.com/open.html?mod=%7B%22url%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2Ftoasty-wheeler%2Fstarsector-chroma%2Fmain%2FStarChroma.version%22%2C%22id%22%3A%22starchroma%22%2C%22version%22%3A%220.3.1%22%7D][img]https://trilink.wispborne.com/badges/install-badge-forthebadge.svg[/img][/url]
+
+[url=https://github.com/toasty-wheeler/starsector-chroma/releases/latest][img]https://img.shields.io/github/v/release/toasty-wheeler/starsector-chroma.svg?label=version&color=ffb000&style=flat[/img][/url] [url=https://github.com/toasty-wheeler/starsector-chroma/releases/latest/download/StarChroma.zip][img]https://img.shields.io/github/downloads/toasty-wheeler/starsector-chroma/total.svg?label=downloads&color=ffb000&style=flat[/img][/url] [img]https://img.shields.io/badge/Starsector-0.98a-ffb000[/img] [url=https://www.razer.com/chroma][img]https://img.shields.io/badge/requires-Razer%20Chroma-ffb000[/img][/url] [url=https://github.com/toasty-wheeler/starsector-chroma][img]https://img.shields.io/badge/source-GitHub-181717?logo=github[/img][/url][/center]
+
+[ctable bg=#f2e5c6 width=100 pad=8,14][ctr][ctd color=#6e5200]Greetings, commanders! I have a desk full of lights that did nothing while I played Starsector, so I made a mod that puts them to work. Your keyboard now shows what your fleet is doing on the map, and in battle it shows how much trouble your flagship is in.
+
+I hope you enjoy it. Keep the lights on, commanders!
+[/ctd][/ctr][/ctable]
+
+[size=18pt][b]Star Chroma[/b][/size]
+
+[b]Your Razer Chroma keyboard, mouse and other devices react to the campaign map and to your flagship in combat.[/b]
+
+[size=14pt][b]On the campaign map[/b][/size]
+
+[center][img width=800]https://raw.githubusercontent.com/toasty-wheeler/starsector-chroma/main/docs/campaign.gif[/img][/center]
+
+[list]
+[li][b]Movement:[/b] a calm blue breath while travelling, a dim purple wave for Go Dark, and a star field for Sustained and Emergency Burn that speeds up with your fleet.[/li]
+[li][b]Ability bar:[/b] keys 1-0 are light blue when ready, yellow while switched on and red while cooling down.[/li]
+[li][b]Abilities:[/b] Neutrino Detector, Active Sensor Burst, Interdiction Pulse and Transverse Jump each have their own effect.[/li]
+[li][b]Logistics:[/b] the numpad shows supplies, fuel and combat readiness, and the block above the arrow keys shows your fleet's hull. The mouse sides show supplies and fuel. Everything flashes yellow when supplies run low and red when fuel does.[/li]
+[li][b]Deep space:[/b] go far enough out and the board goes black.[/li]
+[/list]
+
+[size=14pt][b]In combat[/b][/size]
+
+[center][img width=800]https://raw.githubusercontent.com/toasty-wheeler/starsector-chroma/main/docs/combat.gif[/img][/center]
+
+[list]
+[li][b]Shields and flux:[/b] shields fill every device with blue from the bottom up, and the colour heats up to red-orange as your flux builds.[/li]
+[li][b]Damage:[/b] a red flash on every hit, and keys go dark one by one as you lose hull.[/li]
+[li][b]Alarms:[/b] overloads, venting, engine flameouts and low combat readiness each have their own warning.[/li]
+[li][b]Gauges:[/b] the left side of the mouse and numpad is your ammo, the right side is your ship system.[/li]
+[li][b]Losing your flagship:[/b] try not to, but it looks great.[/li]
+[/list]
+
+[size=14pt][b]Ship systems[/b][/size]
+
+The F key shows whether your ship system is ready, running or recharging, and each kind of system has its own effect. Systems from other mods are matched by their name, and any it doesn't recognize get the teal rings.
+
+[center][img width=800]https://raw.githubusercontent.com/toasty-wheeler/starsector-chroma/main/docs/systems.gif[/img][/center]
+
+[hr]
+
+[size=14pt][b]Download and install[/b][/size]
+
+[list type=decimal]
+[li]You need Windows and Razer Synapse (or the Razer Chroma app) running, with lighting from apps and games allowed.[/li]
+[li]Download [url=https://github.com/toasty-wheeler/starsector-chroma/releases/latest/download/StarChroma.zip]StarChroma.zip[/url] and unzip it into [tt]Starsector/mods/[/tt]. Or use the TriOS button above.[/li]
+[li]Enable Star Chroma in the launcher. No other mods are needed.[/li]
+[/list]
+
+[b]Save compatibility:[/b] safe to add to [b]and remove from[/b] an existing campaign. It stores nothing in your save. Your normal lighting comes back on the title screen and when you quit.
+Version Checker and TriOS update checks are supported.
+
+[url=https://github.com/toasty-wheeler/starsector-chroma/releases]Changelog[/url] | [url=https://github.com/toasty-wheeler/starsector-chroma]Source on GitHub[/url]
+
+[ctable bg=#f2e5c6 border=#d9c58f round=6 width=100 pad=8,14][ctr bg=#e3cf9f][ctd color=#6e5200][b]Things you might ask[/b][/ctd][/ctr][ctr][ctd color=#6e5200][b]Q: Does it work on a small keyboard?[/b]
+Yes. Without a numpad you lose those gauges, but the mouse sides still show them if your mouse has side lighting.
+
+[b]Q: What about my headset and mousepad?[/b]
+They join in during combat. On the campaign map only the keyboard and mouse are used, and the rest keep your own lighting. You can change that in [tt]data/config/settings.json[/tt], along with the brightness and colors.
+
+[b]Q: Can I see it without Razer hardware?[/b]
+Yes, the [url=https://github.com/WyvrnOfficial/ChromaEmulator]Razer Chroma Emulator[/url] shows the effects on virtual devices.
+
+[b]Q: Nothing lights up![/b]
+Check that Synapse or the Chroma app is running and that it allows lighting from apps. The [url=https://github.com/toasty-wheeler/starsector-chroma#readme]readme[/url] has more troubleshooting steps.[/ctd][/ctr][/ctable]
+
+[spoiler=AI use disclaimer]Some or all assets and code in this mod were created using AI tools:
+[list]
+[li]Code: Claude Opus 5.5 and 5.6 (Claude Code)[/li]
+[li]Mod icon: made in the same Claude Code sessions[/li]
+[li]Graphics: the animations above are drawn from the mod's own lighting code playing scripted scenes, not filmed on real devices[/li]
+[/list]
+I designed the mod, decided what it should do and how it should look, and tested it in my own campaign. Claude wrote the code to that brief and fixed what I found in play. The full source is on GitHub for anyone who wants to read it.[/spoiler]
